@@ -4,10 +4,9 @@ project:
   name: Lower Bound C_68a >= 26377557 / 50000000 (0.52755114) for Korenblum's Constant
   description: >-
     Lean 4.36.0 formalization proving Korenblum admissibility of
-    c = 26377557 / 50000000 = 0.52755114 on the Bergman space A^2(D) via an
-    elementary annulus theta-function sharp circle estimate and a flat
-    exact-integer hybrid moment-duality certificate verified with kernel
-    reduction and Bernstein blocks.
+    c = 26377557 / 50000000 = 0.52755114 on the Bergman space A^2(D) via
+    Wikström's annulus theta-function circle estimate and hybrid moment-duality
+    criterion, certified by exact integer Bernstein checks.
   authors:
     - G. Du
   responsible_maintainers:
@@ -86,7 +85,10 @@ automation:
         formatting, and tactic scripting for the theta-function circle estimate
         and exact-integer Bernstein block checks.
 fidelity:
-  divergences: none
+  divergences: >-
+    Matches the informal definition of C_68a on constants/68a.md using ENNReal
+    Lebesgue area integrals on Metric.ball 0 1 normalized by pi^-1 and
+    DifferentiableOn on the open unit disc.
 review:
   status: unreviewed
 alignment:
