@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Lower Bound C_68a >= 26377557 / 50000000 (0.52755114) for Korenblum's Constant
+  description: >-
+    Lean 4.36.0 formalization proving Korenblum admissibility of
+    c = 26377557 / 50000000 = 0.52755114 on the Bergman space A^2(D) via an
+    elementary annulus theta-function sharp circle estimate and a flat
+    exact-integer hybrid moment-duality certificate verified with kernel
+    reduction and Bernstein blocks.
+  authors:
+    - G. Du
+  responsible_maintainers:
+    - G. Du
+  license: MIT
+classification:
+  arxiv:
+    - math.CV
+    - math.FA
+  msc2020:
+    - 30H20
+    - 30C80
+sources:
+  - title: Optimization Constants in Mathematics — Constant 68a (Korenblum's constant)
+    contributors:
+      - name: Damek Davis
+        role: maintainer
+      - name: Paata Ivanisvili
+        role: maintainer
+      - name: Terence Tao
+        role: maintainer
+    type: other
+    id: https://teorth.github.io/optimizationproblems/constants/68a.html
+    relationship: background
+    author_endorsement: not-contacted
+    note: Problem definition and previously reported bounds for C_68a.
+  - title: Contractive multipliers on annular Hardy spaces and Korenblum's constant
+    authors:
+      - Frank Wikström
+    type: paper
+    id: https://arxiv.org/abs/2611.39110
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: Framework for the sharp annulus theta-function circle estimate and hybrid moment duality criterion.
+related_formalizations:
+  - title: Lean 4 formalization of Korenblum constant lower bound 211/400 = 0.5275
+    authors: ["Anders Houlberg"]
+    id: https://github.com/joangorting/ainders-korenblum-68a-palomar/tree/aab670252e15acedeefa7036daa9fdb853617a6f
+    relationship: builds-on
+    note: >-
+      Reuses MIT-licensed base modules (CircleShared.lean, Defs.lean, ElemTaylor.lean, HybridCriterion.lean, KernelIneq.lean, Parseval.lean, Sanity.lean).
+status:
+  scope: >-
+    Proves Korenblum68a.korenblum_admissible_26377557_div_50000000 and
+    Korenblum68a.korenblum_const_ge_26377557_div_50000000 in Solution.lean with
+    zero sorry; Challenge.lean retains two intentional sorry placeholders for
+    Comparator checking and has zero local imports.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Korenblum68a.korenblum_admissible_26377557_div_50000000
+      file: Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: Korenblum68a.korenblum_const_ge_26377557_div_50000000
+      file: Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      prompting_notes: >-
+        AI assistance was used for Lean 4 formalization, certificate
+        formatting, and tactic scripting for the theta-function circle estimate
+        and exact-integer Bernstein block checks.
+fidelity:
+  divergences: none
+review:
+  status: unreviewed
+alignment:
+  namespace: Korenblum68a
+  statements:
+    - source: Admissibility of c = 26377557 / 50000000 for Korenblum's maximum principle
+      lean: Korenblum68a.korenblum_admissible_26377557_div_50000000
+      module: Solution
+      challenge_module: Challenge
+      status: proved
+    - source: Lower bound 26377557 / 50000000 <= C_68a
+      lean: Korenblum68a.korenblum_const_ge_26377557_div_50000000
+      module: Solution
+      challenge_module: Challenge
+      status: proved
